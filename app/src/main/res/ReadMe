@@ -1,0 +1,154 @@
+# SignBridge – Android Studio Setup Guide
+
+## Project Structure
+
+```
+app/
+├── src/main/
+│   ├── java/com/signbridge/
+│   │   ├── ui/
+│   │   │   ├── SplashActivity.kt
+│   │   │   ├── HomeActivity.kt
+│   │   │   ├── TrackingOverlayView.kt
+│   │   │   ├── auth/
+│   │   │   │   ├── LoginActivity.kt
+│   │   │   │   └── RegisterActivity.kt
+│   │   │   ├── texttosign/
+│   │   │   │   └── TextToSignActivity.kt
+│   │   │   ├── signtotext/
+│   │   │   │   └── SignToTextActivity.kt
+│   │   │   ├── emergency/
+│   │   │   │   └── EmergencyAlertActivity.kt
+│   │   │   └── learning/
+│   │   │       ├── LearningActivity.kt
+│   │   │       └── LessonDetailActivity.kt
+│   ├── res/
+│   │   ├── layout/
+│   │   │   ├── activity_splash.xml
+│   │   │   ├── activity_login.xml
+│   │   │   ├── activity_register.xml
+│   │   │   ├── activity_home.xml
+│   │   │   ├── activity_text_to_sign.xml
+│   │   │   ├── activity_sign_to_text.xml
+│   │   │   ├── activity_emergency_alert.xml
+│   │   │   ├── activity_learning.xml
+│   │   │   └── activity_lesson_detail.xml
+│   │   ├── values/
+│   │   │   ├── colors.xml
+│   │   │   └── themes.xml
+│   │   ├── drawable/
+│   │   │   └── (all bg_*.xml drawable files)
+│   │   ├── color/
+│   │   │   ├── input_stroke_selector.xml
+│   │   │   └── bottom_nav_tint.xml
+│   │   ├── menu/
+│   │   │   └── bottom_nav_menu.xml
+│   │   ├── font/
+│   │   │   ├── poppins_regular.ttf
+│   │   │   ├── poppins_medium.ttf
+│   │   │   ├── poppins_semibold.ttf
+│   │   │   └── poppins_bold.ttf
+│   │   └── assets/
+│   │       └── gesture_recognizer.task   ← MediaPipe model
+│   └── AndroidManifest.xml
+├── build.gradle
+└── google-services.json
+```
+
+---
+
+## Step-by-Step Setup
+
+### 1. Firebase Setup
+1. Go to https://console.firebase.google.com
+2. Create project → "SignBridge"
+3. Add Android app with package: `com.signbridge`
+4. Download `google-services.json` → place in `app/`
+5. Enable **Authentication** → Email/Password + Google
+6. Enable **Firestore Database** (start in test mode)
+
+### 2. Fonts (Poppins)
+1. Go to https://fonts.google.com/specimen/Poppins
+2. Download: Regular 400, Medium 500, SemiBold 600, Bold 700
+3. Place `.ttf` files in `res/font/` with names:
+   - `poppins_regular.ttf`
+   - `poppins_medium.ttf`
+   - `poppins_semibold.ttf`
+   - `poppins_bold.ttf`
+
+### 3. Icons (Vector Assets)
+Right-click `res/drawable` → New → Vector Asset → search each icon:
+- `ic_hand_logo` → use "sign_language" or "gesture"
+- `ic_email` → "email"
+- `ic_lock` → "lock"
+- `ic_arrow_back` → "arrow_back"
+- `ic_person` → "person"
+- `ic_camera` → "camera_alt"
+- `ic_warning` → "warning"
+- `ic_book` → "menu_book"
+- `ic_home` → "home"
+- `ic_chevron_right` → "chevron_right"
+- `ic_alphabet` → "sort_by_alpha"
+- `ic_wave` → "waving_hand"
+- `ic_numbers` → "pin"
+- `ic_fire` → "local_fire_department"
+- `ic_ambulance` → "local_hospital"
+- `ic_police` → "local_police"
+- `ic_person_wave` → "back_hand"
+- `ic_dictionary` → "book"
+- `ic_google` → (import from Google's Brand Kit)
+- `ic_apple` → (import SVG from Apple's Brand resources)
+- `ic_text_sign` → "text_fields"
+
+### 4. MediaPipe Gesture Model
+1. Download the official model from:
+   https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/latest/gesture_recognizer.task
+2. Place in: `app/src/main/assets/gesture_recognizer.task`
+3. The model recognizes ASL alphabets (A-Z) and numbers
+
+### 5. Sign Language Images
+- For `TextToSignActivity` and `LessonDetailActivity`, add images for each sign:
+  - File names: `sign_a.png`, `sign_b.png`, ... `sign_z.png`, `sign_0.png`...`sign_9.png`
+  - For multi-word signs: `sign_hello.png`, `sign_thank_you.png`, etc.
+  - Place all in `res/drawable/`
+  - You can find free ASL sign images at: https://www.lifeprint.com/asl101/pages-signs/
+
+### 6. Google Sign-In Web Client ID
+1. In Firebase Console → Authentication → Sign-in method → Google
+2. Copy the Web Client ID
+3. Add to `res/values/strings.xml`:
+   ```xml
+   <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_HERE</string>
+   ```
+
+### 7. Build & Run
+```bash
+./gradlew assembleDebug
+```
+Or press Run ▶ in Android Studio.
+
+---
+
+## Key Features Implemented
+
+| Feature | Implementation |
+|---|---|
+| Splash animation | ObjectAnimator fade + scale |
+| Login / Register | Firebase Auth (Email + Google) |
+| Home modules | CardView grid → Activity navigation |
+| Text to Sign | Letter-by-letter sign card renderer + animation |
+| Sign to Text | CameraX + MediaPipe GestureRecognizer |
+| Voice output | Android TextToSpeech with pitch/speed control |
+| Quick alerts | Pre-set messages + dial intent |
+| Learning module | Category list → LessonDetailActivity grid |
+| Progress tracking | Firestore user document |
+
+---
+
+## Permissions Required
+```xml
+CAMERA           → Sign to Text live recognition
+RECORD_AUDIO     → TTS (output only, no recording)
+INTERNET         → Firebase
+ACCESS_FINE_LOCATION → Emergency alert location sharing
+```

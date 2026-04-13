@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "612002144769",
+    "project_id": "signbridge-a4933",
+    "storage_bucket": "signbridge-a4933.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612002144769:android:5e65c223a67a5cea481600",
+        "android_client_info": {
+          "package_name": "com.signbridge"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612002144769-4qdicurhsgio0j887k80566lvdf6fno3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.signbridge",
+            "certificate_hash": "994112c846f6fb1368e1e1cbd6aa74ee0321250a"
+          }
+        },
+        {
+          "client_id": "612002144769-n745rjp04jb9qmgv9bqrq8gr8jbl4trj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmg3RulOvECSokOeq_QMEPP4dMvqthkKQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612002144769-n745rjp04jb9qmgv9bqrq8gr8jbl4trj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

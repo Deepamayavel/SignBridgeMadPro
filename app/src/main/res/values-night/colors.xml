@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary_blue">#3A6FD8</color>
+    <color name="primary_blue_dark">#1A56DB</color>
+    <color name="primary_blue_light">#5C8DEB</color>
+
+    <!-- Module Colors -->
+    <color name="green_module">#27AE60</color>
+    <color name="red_module">#E74C3C</color>
+    <color name="orange_module">#F39C12</color>
+    <color name="purple_accent">#9B59B6</color>
+
+    <!-- Background -->
+    <color name="bg_screen">#121212</color>
+    <color name="bg_card">#1E1E1E</color>
+    <color name="bg_input">#2C2C2C</color>
+    <color name="bg_input_border">#3E3E3E</color>
+    <color name="bg_purple_light">#2D2438</color>
+    <color name="bg_purple_input">#352B46</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#E1E1E1</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_hint">#888888</color>
+    <color name="text_on_blue">#FFFFFF</color>
+    <color name="text_on_green">#FFFFFF</color>
+    <color name="text_on_red">#FFFFFF</color>
+    <color name="text_on_orange">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="color_success">#2ECC71</color>
+    <color name="color_warning">#F1C40F</color>
+    <color name="color_error">#E74C3C</color>
+    <color name="color_live_red">#FF5252</color>
+    <color name="color_confidence_green">#00E676</color>
+
+    <!-- Bottom Nav -->
+    <color name="bottom_nav_selected">#3A6FD8</color>
+    <color name="bottom_nav_unselected">#888888</color>
+</resources>
